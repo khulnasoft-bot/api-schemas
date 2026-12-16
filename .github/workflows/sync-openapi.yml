@@ -1,0 +1,35 @@
+name: Sync organization OpenAPI schemas
+
+on:
+  schedule:
+    - cron: '15 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Discover and sync OpenAPI schemas
+        run: npm run sync:openapi
+        env:
+          GITHUB_ORG: khulnasoft
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Create or update pull request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ github.token }}
+          branch: automation/sync-organization-openapi
+          delete-branch: true
+          commit-message: "chore: sync organization OpenAPI schemas"
+          title: "chore: sync organization OpenAPI schemas"
+          body: |
+            Automated update of OpenAPI documents discovered in the KhulnaSoft organization.
+            See `external-schemas/sources.json` for source repositories and paths.

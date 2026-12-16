@@ -12,6 +12,12 @@ components:
       maxLength: 36
       example: f174e90a-fafe-4643-bbbc-4a0ed4fc8415
 
+    accountName:
+      description: Account name
+      type: string
+      maxLength: 100
+      example: Demo Account
+
     identifier:
       description: Identifier
       type: string
@@ -104,12 +110,11 @@ components:
             - $ref: "#/components/schemas/messages"
           minLength: 1
           example:
-            - code: 7003
-              message: No route for the URI
-        messages:
-          allOf:
-            - $ref: "#/components/schemas/messages"
-          example: []
+        result:
+          enum:
+            - null
+          example: null
+          nullable: true
         result:
           enum:
             - null
@@ -117,6 +122,7 @@ components:
           type: object
           nullable: true
 
+    api-response-single-id:
     api-response-single-id:
       type: object
       allOf:
@@ -129,8 +135,10 @@ components:
               properties:
                 id:
                   $ref: "#/components/schemas/identifier"
+              # nullable removed from here
+            # Add nullable at the parent property level
+            result:
               nullable: true
-
     api-response-single:
       type: object
       allOf:
@@ -180,7 +188,7 @@ components:
         id:
           $ref: "#/components/schemas/identifier"
         name:
-          $ref: "#/components/schemas/account/properties/name"
+          $ref: "#/components/schemas/accountName"
         type:
           type: string
           enum:

@@ -4,13 +4,10 @@
   "description": "This repository contains OpenAPI schemas for the KhulnaSoft API.",
   "main": "index.js",
   "scripts": {
-    "crawl": "node crawl.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "sync:openapi": "node scripts/sync-openapi.js",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "puppeteer": "^19.9.0"
-  }
+  "license": "ISC"
 }
